@@ -1,0 +1,512 @@
+/* ======================================================== every screen (loaded last)
+   The page has two layouts and this file fits them to the window:
+   · stacked, one thing under another: phones held upright, upright tablets up to 1100px, narrow windows
+     (the same condition everywhere: (max-width: 560px), (max-width: 860px) and (min-height: 501px), (max-width: 1100px) and (orientation: portrait))
+   · side by side: everything else. A phone held sideways gets it too, drawn small enough for one low window; a large
+     monitor gets it drawn larger (--k), so the page does not stay a small island in the middle. */
+
+/* ---------- large monitors */
+@media (min-width: 1800px) and (min-height: 900px) {
+  :root {
+    --k: 1.12;
+  }
+}
+@media (min-width: 2300px) and (min-height: 1120px) {
+  :root {
+    --k: 1.45;
+  }
+}
+@media (min-width: 3300px) and (min-height: 1700px) {
+  :root {
+    --k: 2.1;
+  }
+}
+@media (min-width: 1800px) and (min-height: 900px) {
+  :root {
+    --cpad: calc(72px * var(--k));
+    --cgap: calc(96px * var(--k));
+    --vp: clamp(60px, 7.4vh, calc(84px * var(--k)));
+    --t-body: calc(16px * var(--k));
+  }
+  .hx-title {
+    font-size: min(4.7vw, 8.6vh, calc(78px * var(--k)));
+  }
+  .hx-lead {
+    font-size: calc(18.5px * var(--k));
+  }
+  .hx-mark {
+    width: calc(84px * var(--k));
+  }
+  .hx-links a,
+  .hx-top {
+    font-size: calc(14px * var(--k));
+  }
+  .hx-links a {
+    padding: calc(12px * var(--k)) calc(20px * var(--k));
+  }
+  .hx-top {
+    padding: calc(15px * var(--k)) calc(23px * var(--k));
+  }
+  .hx-btn {
+    font-size: calc(16px * var(--k));
+    padding: calc(18px * var(--k)) calc(28px * var(--k));
+  }
+  .tl,
+  .fw6-dots {
+    zoom: var(--k);
+  }
+  .mc {
+    --ic: calc(56px * var(--k));
+  }
+  .mc-row {
+    max-width: calc(420px * var(--k));
+  }
+  .mc .t-lead {
+    font-size: calc(20px * var(--k));
+  }
+  .mc-copy {
+    padding-top: clamp(90px, 11vh, calc(112px * var(--k)));
+  }
+  .fw6-list {
+    --nm: calc(40px * var(--k));
+  }
+  .fw6-p {
+    font-size: calc(16px * var(--k));
+  }
+  .fw6-finder {
+    width: min(74%, 41.6vh, calc(400px * var(--k)));
+  }
+  .fdr {
+    --ow: min(25.07vw, calc(46vh - 41px), calc(400px * var(--k)));
+    --gap: calc(28px * var(--k));
+  }
+  .fdr-role {
+    font-size: calc(12px * var(--k));
+  }
+  .fdr-cv li,
+  .fdr-cap {
+    font-size: calc(16px * var(--k));
+  }
+  .fdr-info {
+    padding: calc(90px * var(--k)) calc(22px * var(--k)) calc(24px * var(--k));
+  }
+  .fdr-stage {
+    margin-top: clamp(-60px, calc(8vh - 93px), 0px);
+  }
+  .mv-q button {
+    font-size: calc(20px * var(--k)) !important;
+  }
+  .mv .mv-go {
+    height: calc(56px * var(--k));
+    padding: 0 calc(30px * var(--k));
+    font-size: calc(16px * var(--k));
+  }
+  .mv-sm {
+    font-size: calc(14px * var(--k));
+  }
+  .ft-word {
+    font-size: min(7.2vw, calc(104px * var(--k)));
+  }
+  .ft-col a,
+  .ft-col span {
+    font-size: calc(16px * var(--k));
+  }
+  .ft-k {
+    font-size: calc(12px * var(--k));
+  }
+  .ft-legal {
+    font-size: calc(15px * var(--k));
+  }
+  .ft-fine {
+    font-size: calc(13px * var(--k));
+  }
+  .pop-card {
+    zoom: var(--k);
+    width: 1120px;
+    min-height: 640px;
+  }
+}
+
+/* ---------- upright tablets: the stacked page with tablet-sized type and pictures */
+@media (min-width: 681px) and (max-width: 1100px) and (orientation: portrait) {
+  :root {
+    --gut: clamp(30px, 4.6vw, 50px);
+    --t-h2: clamp(40px, 5.4vw, 56px);
+    --t-lead: 18px;
+    --t-name: clamp(25px, 3vw, 31px);
+  }
+  .hx-title {
+    font-size: clamp(50px, 7vw, 72px);
+  }
+  .hx-lead {
+    font-size: 18px;
+    max-width: 34em;
+  }
+  .hx-in {
+    bottom: 60px;
+  }
+  .mc-q {
+    font-size: clamp(24px, 3vw, 32px);
+  }
+  .mc .t-lead {
+    font-size: 20px;
+  }
+  .mc-subs {
+    min-height: 0;
+  }
+  .fw6-finder {
+    width: min(56vw, 38vh);
+  }
+  .fw6-list {
+    --nm: 38px;
+  }
+  .fw6-p {
+    font-size: 17px;
+  }
+  .fdr {
+    --ow: min(52vw, 540px, calc((100vh - 400px) * 0.75));
+    --w: calc(var(--ow) * 0.56);
+  }
+  .mv .mv-title {
+    font-size: clamp(44px, 6vw, 64px);
+  }
+  .mv-words {
+    padding-top: 40px;
+  }
+  .mv-list {
+    row-gap: 8px;
+  }
+  .mv-q button {
+    font-size: clamp(18px, 2.3vw, 23px) !important;
+    white-space: normal !important;
+  }
+  .pop-card {
+    width: min(720px, calc(100vw - 2 * var(--gut)));
+  }
+  .pop[open] {
+    place-items: center;
+  }
+  .pop-form {
+    padding: 34px 30px 26px;
+  }
+}
+
+/* ---------- small upright phones */
+@media (max-width: 560px) {
+  .hx {
+    min-height: 500px;
+  }
+}
+@media (max-width: 560px) and (max-height: 700px) {
+  .hx-lead {
+    font-size: 15.5px;
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+  .hx-btn {
+    margin-top: 16px;
+    padding: 15px 24px;
+  }
+  .hx-in {
+    bottom: 24px;
+  }
+  .fdr-info {
+    padding: 60px 14px 14px;
+  }
+  .fdr-role {
+    margin-bottom: 4px;
+    font-size: 11.5px;
+  }
+  .fdr-name {
+    font-size: 21px;
+  }
+  .fdr-cv {
+    margin-top: 6px;
+    gap: 0;
+  }
+  .fdr-cv li {
+    font-size: 13.5px;
+    line-height: 1.42;
+  }
+}
+
+/* ---------- a phone held sideways: the side-by-side page in one low window */
+@media (min-width: 561px) and (max-height: 500px) {
+  :root {
+    --gut: max(clamp(26px, 5vw, 54px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    --vp: 12px;
+    --cpad: 28px;
+    --t-h2: clamp(23px, 7.2vh, 31px);
+    --t-name: 18px;
+    --t-lead: 15px;
+  }
+  .hx {
+    min-height: 300px;
+  }
+  .hx-nav {
+    padding-top: 14px;
+    padding-bottom: 14px;
+    gap: 10px;
+  }
+  .hx-logo {
+    padding: 8px 0;
+  }
+  .hx-mark {
+    width: 66px;
+  }
+  .hx-links a {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+  .hx-top {
+    padding: 11px 16px;
+    font-size: 13px;
+  }
+  .hx-in {
+    top: 58%;
+  }
+  .hx-title {
+    font-size: clamp(27px, 10vh, 42px);
+  }
+  .hx-lead {
+    width: 25em;
+    margin-top: 8px;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .hx-btn {
+    margin-top: 14px;
+    padding: 13px 21px;
+    font-size: 14.5px;
+  }
+  .mc {
+    --ic: 32px;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  .mc-copy {
+    padding: 18px 0 12px var(--gut);
+  }
+  .mc-sel {
+    padding: 2px 0;
+  }
+  .mc-q {
+    padding: 0.18em 0 0.18em calc(var(--ic) + 22px);
+    font-size: clamp(16px, 4.7vh, 19px);
+  }
+  .mc .t-lead {
+    font-size: 15px;
+  }
+  .mc-foot {
+    margin-top: 4px;
+  }
+  .fw6-card,
+  .mv-card {
+    min-height: calc(100vh - 24px);
+    min-height: calc(100svh - 24px);
+    padding: 8px;
+    border-radius: 20px;
+  }
+  .fw6-copy {
+    row-gap: 8px;
+    padding: 14px 0 12px 18px;
+  }
+  .fw6 .t-lead {
+    margin-top: 6px;
+    line-height: 1.45;
+  }
+  .fw6-list {
+    --nm: 24px;
+  }
+  .fw6-p {
+    margin-top: 0;
+    min-height: 3em;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .fw6-panel {
+    padding: 10px;
+    row-gap: 6px;
+  }
+  .fw6-finder {
+    width: min(76%, calc(100vh - 112px));
+  }
+  .fdr {
+    --ow: calc((100vh - 92px) * 0.75);
+    --w: clamp(56px, 9vw, 96px);
+    --gap: 10px;
+    --pad: 5px;
+    display: block;
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    padding: 16px 0 0;
+  }
+  .fo .fdr {
+    padding-top: 16px;
+  }
+  .fdr-head {
+    max-width: calc(var(--gut) + 45vw);
+  }
+  .fdr-head .t-lead {
+    margin-top: 5px;
+    font-size: clamp(13px, 1.75vw, 14.5px);
+    line-height: 1.36;
+    text-wrap: wrap;
+  }
+  .fdr-stage {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+  }
+  .fdr-cap {
+    padding: 30px 8px 8px;
+    font-size: 12px;
+  }
+  .fdr-info {
+    padding: 54px 13px 12px;
+  }
+  .fdr-role {
+    margin-bottom: 3px;
+    font-size: 11.5px;
+  }
+  .fdr-name {
+    font-size: 19px;
+  }
+  .fdr-cv {
+    margin-top: 4px;
+    gap: 0;
+  }
+  .fdr-cv li {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .mv-card {
+    grid-template-columns: minmax(0, 32fr) minmax(0, 68fr);
+  }
+  .mv-art {
+    min-height: 0;
+    border-radius: 14px;
+  }
+  .mv-words {
+    padding: 8px 14px 4px 24px;
+  }
+  .mv-main {
+    padding-bottom: 6px;
+  }
+  .mv .mv-title {
+    font-size: min(30px, 9.1cqw);
+  }
+  .mv-ask {
+    margin-top: 6px;
+  }
+  .mv-list {
+    row-gap: 0;
+    margin-bottom: 4px;
+  }
+  .mv-q button {
+    padding-top: 3px;
+    padding-bottom: 3px;
+    font-size: 14.5px !important;
+    white-space: normal !important;
+  }
+  .mv-q::before {
+    top: calc(3px + 0.56em - 3.5px);
+  }
+  .mv .mv-go {
+    height: 42px;
+    margin-top: 4px;
+    padding: 0 22px;
+    font-size: 14.5px;
+  }
+  .mv-sm {
+    padding-top: 6px;
+    font-size: 13px;
+  }
+  .ft-sheet {
+    padding-top: 26px;
+  }
+  .ft-main {
+    grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.5fr);
+    column-gap: 26px;
+    padding-bottom: 26px;
+  }
+  .ft-cols {
+    column-gap: 14px;
+    padding-top: 6px;
+  }
+  .ft-links a {
+    padding: 3px 0;
+  }
+  .ft-word {
+    font-size: clamp(34px, 5.4vw, 52px);
+  }
+  .ft-line {
+    margin-top: 12px;
+  }
+  .ft-col a,
+  .ft-col span {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  .ft-k {
+    margin-bottom: 10px;
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+  }
+  .ft-base {
+    padding-top: 22px;
+  }
+  .ft-legal {
+    font-size: 14px;
+  }
+  .pop-card {
+    grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+    min-height: 0;
+    margin: 12px 0;
+    padding: 8px;
+    border-radius: 20px;
+  }
+  .pop[open] {
+    place-items: start center;
+  }
+  .pop-form {
+    padding: 12px 18px 12px 24px;
+  }
+  .pop-back {
+    margin-bottom: 4px;
+  }
+  .pop-title {
+    font-size: 24px;
+  }
+  .pop-fields {
+    margin-top: 10px;
+    gap: 10px 12px;
+  }
+  .pop-f {
+    gap: 6px;
+  }
+  .gl-i {
+    height: 44px;
+    padding: 0 18px;
+  }
+  .pop-ok {
+    margin-top: 12px;
+    line-height: 1.45;
+  }
+  .pop-btn {
+    height: 46px;
+    margin-top: 12px;
+  }
+  .pop-note {
+    margin-top: 10px;
+  }
+  .pop-x {
+    right: 14px;
+    top: 14px;
+    width: 36px;
+    height: 36px;
+  }
+}

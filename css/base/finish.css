@@ -1,0 +1,169 @@
+/* ======================================================== the words arrive one by one (js/sections/main.js wraps each word in .w): a
+   headline at an easy pace, running text quickly, each element after the one before it */
+.wr .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.32em);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.8s var(--ease);
+  transition-delay: calc(var(--wd, 0ms) + var(--i) * var(--ws, 55ms));
+}
+.wr-in .w,
+.wr.wr-in .w {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wr .w {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ======================================================== printed on paper: the paper's own grain (assets/tex/paper-grain.webp, a
+   see-through tile made from the paper texture: darker fibres as faint black, lighter ones as faint white) is laid over
+   the whole page, above the words, buttons, photographs and dark rooms, and scrolls with them, so everything reads as
+   ink on the one sheet. It stays below the coin and the leaf shade (z 30, 31); the nav bar carries its own. */
+/* the grain sits inside each section, so it moves with that section's words: when a section is held still while the next
+   sheet rises over it, its grain holds still with it. Half the strength it had, so it reads as paper, not as noise. */
+.hx,
+.mc,
+.fw6,
+.fdr,
+.mv,
+.ft {
+  isolation: isolate;
+}
+.hx::before,
+.mc::before,
+.fw6::before,
+.fdr::before,
+.mv::before,
+.ft::before {
+  content: '';
+  position: absolute;
+  z-index: 29;
+  inset: 0;
+  pointer-events: none;
+  background: url(../../assets/tex/paper-grain.webp?v=2) repeat;
+  background-size: 320px 320px;
+  opacity: 0;
+  display: none;
+} /* retired: the paper itself carries the texture */
+.fdr,
+.mv,
+.ft {
+  position: relative;
+}
+
+/* ======================================================== buttons pressed into the sheet (option B): each button is a hollow in
+   the surface it sits on, its words in that surface's ink; it rises flush under the hand and sinks deeper when pressed */
+.hx-btn,
+.hx-top,
+.mv-btn {
+  background: none !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition:
+    box-shadow 0.35s var(--ease),
+    color 0.35s var(--ease);
+}
+.hx-btn::before,
+.hx-btn::after,
+.mv-btn::before,
+.mv-btn::after {
+  content: none !important;
+}
+.hx-btn,
+.hx-top {
+  color: var(--maroon);
+  background: linear-gradient(
+    180deg,
+    #efe3cc,
+    #fbf3e2
+  ) !important; /* warm paper in a hollow pressed into the maroon glass */
+  box-shadow:
+    inset 3px 3px 7px rgba(110, 72, 40, 0.46),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.85),
+    0 1px 0 rgba(255, 214, 220, 0.24),
+    0 -1px 0 rgba(20, 0, 8, 0.5);
+}
+.hx-btn:hover,
+.hx-top:hover {
+  background: linear-gradient(180deg, #f6ecd8, #fffaee) !important;
+  box-shadow:
+    inset 2px 2px 4px rgba(110, 72, 40, 0.36),
+    inset -1px -1px 3px rgba(255, 255, 255, 0.9),
+    0 1px 0 rgba(255, 214, 220, 0.24),
+    0 -1px 0 rgba(20, 0, 8, 0.5);
+}
+.hx-btn:active,
+.hx-top:active {
+  box-shadow:
+    inset 5px 5px 11px rgba(110, 72, 40, 0.58),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.8);
+}
+.mv-btn {
+  color: #fcf8ec;
+  background: linear-gradient(
+    180deg,
+    #17503d,
+    #2a745a
+  ) !important; /* the same hollow, engraved in green: the room's own glass, a shade lighter than the pane it is cut into */
+  box-shadow:
+    inset 3px 3px 8px rgba(0, 20, 13, 0.72),
+    inset -2px -2px 5px rgba(158, 226, 196, 0.34),
+    0 1px 0 rgba(206, 236, 220, 0.34),
+    0 -1px 0 rgba(0, 14, 9, 0.55);
+  text-shadow: 0 -1px 0 rgba(0, 24, 15, 0.5);
+}
+.mv-btn:hover {
+  background: linear-gradient(180deg, #1c5b46, #308065) !important;
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 20, 13, 0.58),
+    inset -1px -1px 4px rgba(172, 236, 208, 0.42),
+    0 1px 0 rgba(206, 236, 220, 0.34),
+    0 -1px 0 rgba(0, 14, 9, 0.55);
+}
+.mv-btn:active {
+  box-shadow:
+    inset 5px 5px 12px rgba(0, 20, 13, 0.8),
+    inset -2px -2px 5px rgba(158, 226, 196, 0.26),
+    0 1px 0 rgba(206, 236, 220, 0.34);
+}
+.mv-btn:focus-visible {
+  outline: 2px solid var(--beige);
+  outline-offset: 3px;
+}
+
+/* ======================================================== the glass wall behind the dark rooms (js/effects/glass.js draws into .glass; the
+   gradients above show until it has, or where there is no WebGL) */
+.glass {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.fw6 > *:not(.glass),
+.mv > *:not(.glass) {
+  position: relative;
+  z-index: 1;
+}
+.fw6-card,
+.mv-card {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 236, 228, 0.2),
+    inset 0 1px 0 rgba(255, 236, 228, 0.16),
+    0 40px 90px -40px rgba(10, 0, 4, 0.7);
+}
+.mv-card {
+  box-shadow:
+    inset 0 0 0 1px rgba(226, 244, 234, 0.18),
+    inset 0 1px 0 rgba(226, 244, 234, 0.15),
+    0 40px 90px -40px rgba(0, 10, 6, 0.7);
+}

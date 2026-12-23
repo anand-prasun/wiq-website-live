@@ -1,0 +1,732 @@
+/* WIQ V6 · the last section's four questions, and the call form their button opens (js/sections/your-move.js) */
+
+/* ---------- a field pressed into glass: the one input style of the site */
+.gl-i {
+  display: block;
+  width: 100%;
+  height: 54px;
+  margin: 0;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  font: 400 16px/1.2 var(--f-body);
+  color: #fcf8ec;
+  caret-color: #fcf8ec;
+  background: var(--fi, rgba(2, 18, 13, 0.46));
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.42),
+    inset 0 0 0 1px rgba(255, 246, 236, 0.1),
+    0 1px 0 rgba(255, 246, 236, 0.08);
+  -webkit-appearance: none;
+  appearance: none;
+  outline: 0;
+  transition:
+    box-shadow 0.3s var(--ease),
+    background 0.3s var(--ease);
+}
+.gl-i::placeholder {
+  color: rgba(252, 246, 236, 0.5);
+  opacity: 1;
+}
+.gl-i:hover {
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.42),
+    inset 0 0 0 1px rgba(255, 246, 236, 0.2),
+    0 1px 0 rgba(255, 246, 236, 0.08);
+}
+.gl-i:focus {
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.42),
+    inset 0 0 0 1.5px rgba(255, 240, 226, 0.72),
+    0 0 0 4px rgba(255, 240, 226, 0.09);
+}
+.gl-i:-webkit-autofill {
+  -webkit-text-fill-color: #fcf8ec;
+  transition: background-color 9999s;
+}
+
+/* ---------- the four questions, each on one long line. They wait quietly at the left margin; the one whose turn it is steps forward: a point
+   appears at the margin, the question moves to the right of it and lights up, and its photograph comes in beside it */
+.mv-art img {
+  opacity: 0;
+  transform: scale(1.045);
+  transition:
+    opacity 0.62s var(--sx),
+    transform 1.2s var(--ease);
+}
+.mv-art img.is-on {
+  opacity: 1;
+  transform: none;
+  z-index: 1;
+}
+.mv-main {
+  container-type: inline-size;
+}
+.mv .mv-title {
+  max-width: none;
+  margin: 0;
+  white-space: nowrap;
+  font-size: min(var(--t-h2), 9.1cqw);
+  line-height: 1.1; /* always one line: it takes the size its column allows */
+  letter-spacing: -0.03em;
+  color: #fcf8ec;
+}
+.mv-ask {
+  margin: clamp(18px, 3.8vh, 40px) 0 0;
+}
+.mv-list {
+  container-type: inline-size;
+  display: grid;
+  row-gap: clamp(4px, 1.3vh, 14px);
+  margin: 0 0 clamp(16px, 3vh, 32px);
+}
+.mv-q {
+  --in: 24px;
+  position: relative;
+  font: 400 17px/1.36 var(--f-head);
+  letter-spacing: -0.006em;
+  color: #fcf8ec;
+}
+.mv-q::before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: calc(5px + 0.68em - 3.5px);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  transform: scale(0);
+  transition:
+    transform 0.35s var(--sx),
+    opacity 0.25s linear;
+}
+.mv-q button {
+  display: block;
+  width: 100%;
+  padding: 5px var(--in) 5px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-wrap: pretty;
+  outline: 0;
+}
+.mv-t {
+  display: block;
+  opacity: 0.4;
+  transition:
+    opacity 0.4s var(--sx),
+    transform 0.6s var(--ease);
+}
+.mv-q.is-on::before {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) 0.1s,
+    opacity 0.25s linear 0.1s;
+}
+.mv-q.is-on .mv-t {
+  opacity: 1;
+  transform: translateX(var(--in));
+  transition:
+    opacity 0.45s var(--sx),
+    transform 0.7s var(--ease);
+}
+.mv-q button:focus-visible .mv-t {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.34em;
+} /* the keyboard's place, without a box */
+@container (min-width: 560px) {
+  .mv-q button {
+    font-size: clamp(15.5px, 2.77cqw, 21px);
+    padding-right: 0;
+    white-space: nowrap;
+  }
+}
+.mv .mv-go {
+  height: 56px;
+  margin-top: clamp(16px, 3vh, 30px);
+  padding: 0 30px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.pop-btn:focus-visible {
+  outline: 2px solid var(--beige);
+  outline-offset: 3px;
+}
+
+/* short laptop screens: the section still fits one window */
+@media (min-width: 861px) and (max-height: 800px) and (orientation: landscape),
+  (min-width: 561px) and (max-height: 500px) {
+  .mv-words {
+    padding-top: 22px;
+    padding-bottom: 20px;
+  }
+  .mv-main {
+    padding-bottom: 14px;
+  }
+  .mv-list {
+    row-gap: 3px;
+    margin-bottom: 12px;
+  }
+  .mv .mv-go {
+    height: 52px;
+    margin-top: 12px;
+  }
+  .mv-ask {
+    margin-top: 18px;
+  }
+  .mv-sm {
+    padding-top: 14px;
+  }
+}
+
+/* ---------- the call form, over the blurred page */
+.pop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fcf4ec;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.pop[open] {
+  display: grid;
+  place-items: center;
+}
+.pop::backdrop {
+  background: rgba(22, 3, 9, 0.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  backdrop-filter: blur(18px) saturate(1.1);
+  animation: popFade 0.5s var(--ease) both;
+}
+/* Romir's frame "Call popup · 02 · Wine #550B18" (Figma 438:122) */
+.pop-card {
+  --fi: rgba(42, 2, 9, 0.42);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 45%) minmax(0, 1fr);
+  width: min(1120px, calc(100vw - 2 * var(--gut)));
+  min-height: min(640px, calc(100vh - 48px));
+  margin: 24px 0;
+  padding: 10px;
+  border-radius: 28px;
+  background:
+    radial-gradient(70% 85% at 80% 0%, rgba(168, 54, 74, 0.4), rgba(168, 54, 74, 0)),
+    linear-gradient(180deg, rgba(96, 16, 31, 0.18), rgba(58, 0, 12, 0.32)),
+    linear-gradient(180deg, #75162e, #550b18 55%, #3a000c);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 214, 222, 0.28),
+    inset 0 0 0 1px rgba(255, 214, 222, 0.12),
+    0 40px 80px -30px rgba(0, 0, 0, 0.55);
+  animation: popIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.pop-art {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1c0f0a;
+}
+.pop-art::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 220, 226, 0.1);
+  pointer-events: none;
+}
+.pop-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: popArt 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.pop-form {
+  grid-area: 1 / 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(28px, 4.4vh, 48px) clamp(28px, 4.2vw, 56px);
+}
+.pop-back {
+  align-self: flex-start;
+  margin: 0 0 clamp(16px, 2.6vh, 26px) -8px;
+  padding: 8px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: 500 14px/1 var(--f-body);
+  color: rgba(252, 244, 236, 0.74);
+  transition: color 0.3s;
+}
+.pop-back:hover {
+  color: #fcf8ec;
+}
+.pop-title {
+  font: 400 clamp(28px, 2.8vw, 40px)/1.08 var(--f-head);
+  letter-spacing: -0.028em;
+  color: #fcf8ec;
+  text-wrap: balance;
+}
+.pop-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(14px, 2vh, 20px) 16px;
+  margin-top: clamp(20px, 3.4vh, 34px);
+}
+.pop-f {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+.pop-f.wide {
+  grid-column: 1 / -1;
+}
+.pop-f label {
+  font: 500 14px/1.2 var(--f-body);
+  color: rgba(252, 244, 236, 0.92);
+}
+.pop-f i {
+  font-style: normal;
+  font-weight: 400;
+  color: rgba(252, 244, 236, 0.62);
+}
+.gl-s {
+  position: relative;
+  display: block;
+}
+.gl-s select {
+  padding-right: 46px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.gl-s select:not(.is-set) {
+  color: rgba(252, 246, 236, 0.5);
+}
+.gl-s option {
+  color: #2a0c14;
+  background: #fcf8ec;
+}
+.gl-s svg {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  pointer-events: none;
+}
+.pop svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pop-ok {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  column-gap: 14px;
+  margin-top: clamp(18px, 2.8vh, 26px);
+  cursor: pointer;
+  font: 400 14px/1.55 var(--f-body);
+  color: rgba(252, 244, 236, 0.84);
+}
+.pop-ok input {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pop-box {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 7px;
+  background: var(--fi);
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1.25px rgba(255, 240, 230, 0.42);
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
+}
+.pop-box svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 3px;
+  color: var(--maroon);
+  stroke-width: 2;
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  transition: stroke-dashoffset 0.3s var(--ease);
+}
+.pop-ok input:checked + .pop-box {
+  background: #fbf3e2;
+  box-shadow: none;
+}
+.pop-ok input:checked + .pop-box svg {
+  stroke-dashoffset: 0;
+}
+.pop-ok input:focus-visible + .pop-box {
+  outline: 2px solid #fcefe2;
+  outline-offset: 2px;
+}
+.pop-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 56px;
+  margin-top: clamp(20px, 3.2vh, 30px);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font: 500 16px/1 var(--f-body);
+  color: #550b18;
+  background: linear-gradient(180deg, #f3ead8, #ece0ca);
+  box-shadow:
+    4px 7px 14px rgba(12, 0, 4, 0.45),
+    1px 2px 3px rgba(12, 0, 4, 0.3),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.75),
+    inset -1px -2px 3px rgba(110, 72, 40, 0.22);
+  transition:
+    box-shadow 0.35s var(--ease),
+    background 0.35s var(--ease),
+    transform 0.35s var(--ease);
+}
+.pop-btn:hover {
+  background: linear-gradient(180deg, #faf2e2, #f2e7d3);
+  box-shadow:
+    5px 10px 20px rgba(12, 0, 4, 0.5),
+    1px 2px 3px rgba(12, 0, 4, 0.3),
+    inset 1px 1px 1px rgba(255, 255, 255, 0.85),
+    inset -1px -2px 3px rgba(110, 72, 40, 0.2);
+}
+.pop-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    1px 2px 5px rgba(12, 0, 4, 0.5),
+    inset 2px 2px 5px rgba(110, 72, 40, 0.34);
+}
+.pop-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0;
+  font: 400 13px/1.4 var(--f-body);
+  color: rgba(253, 247, 234, 0.7);
+}
+.pop-note::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e8b9a4;
+}
+.pop-arr {
+  transition: transform 0.5s var(--ease);
+}
+.pop-btn:hover .pop-arr {
+  transform: translateX(4px);
+}
+.pop-x {
+  position: absolute;
+  z-index: 3;
+  right: 20px;
+  top: 20px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  color: rgba(252, 244, 236, 0.8);
+  background: rgba(255, 236, 228, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 236, 228, 0.14);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.pop-x svg {
+  width: 16px;
+  height: 16px;
+}
+.pop-x:hover {
+  background: rgba(255, 240, 232, 0.14);
+  color: #fcf8ec;
+}
+.pop-x:focus-visible,
+.pop-back:focus-visible {
+  outline: 2px solid #fcefe2;
+  outline-offset: 1px;
+  border-radius: 999px;
+}
+/* the thank you, in the same card: the coin comes in where the photograph was, two lines where the form was. The card keeps its size */
+.pop-coin {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s var(--sx);
+  background: linear-gradient(168deg, #1c0306, #2c050c 40%, #430813 64%, #180205 90%);
+  pointer-events: none;
+}
+.pop-coin canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pop-coin.is-still {
+  background: url(../../assets/move/coin.jpg?v=1) center / cover;
+}
+.pop-coin.is-still canvas {
+  display: none;
+}
+.pop.is-done .pop-coin {
+  opacity: 1;
+  pointer-events: auto;
+}
+.pop-thanks {
+  grid-area: 1 / 2;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 4.4vh, 48px) clamp(28px, 4.2vw, 56px);
+}
+.pop-thanks[hidden] {
+  display: none;
+}
+.pt-main {
+  margin: auto 0;
+}
+.pop-thanks .pop-title {
+  font-size: clamp(44px, 4.6vw, 66px);
+  outline: 0;
+}
+.pt-lead {
+  margin: clamp(14px, 2.2vh, 22px) 0 0;
+  font: 400 clamp(20px, 1.8vw, 26px)/1.3 var(--f-head);
+  letter-spacing: -0.012em;
+  color: #fcf8ec;
+  text-wrap: balance;
+}
+.pt-text {
+  max-width: 27em;
+  margin: clamp(10px, 1.6vh, 16px) 0 0;
+  font: 400 16px/1.6 var(--f-body);
+  color: rgba(253, 247, 234, 0.8);
+  text-wrap: pretty;
+}
+.pt-sign {
+  margin: 28px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 220, 226, 0.18);
+  font: 400 14px/1.5 var(--f-body);
+  color: rgba(253, 247, 234, 0.74);
+}
+.pt-sign b {
+  font-weight: 500;
+  color: #fcf8ec;
+}
+/* the lines come in one after another as the coin does */
+.pt-main > *,
+.pt-sign {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.pop.is-done :is(.pt-main > *, .pt-sign) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s var(--ease) var(--pd, 0.45s),
+    transform 1s var(--ease) var(--pd, 0.45s);
+}
+.pt-lead {
+  --pd: 0.6s;
+}
+.pt-text {
+  --pd: 0.74s;
+}
+.pt-sign {
+  --pd: 0.95s;
+}
+.pop.is-done .pop-form {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.3s linear,
+    visibility 0s 0.3s;
+}
+/* the form's lines follow the card in, one after another */
+.pop-form > * {
+  animation: popLine 0.7s var(--ease) both;
+}
+.pop-form > :nth-child(1) {
+  animation-delay: 0.12s;
+}
+.pop-form > :nth-child(2) {
+  animation-delay: 0.17s;
+}
+.pop-form > :nth-child(3) {
+  animation-delay: 0.23s;
+}
+.pop-form > :nth-child(4) {
+  animation-delay: 0.29s;
+}
+.pop-form > :nth-child(5) {
+  animation-delay: 0.35s;
+}
+.pop-form > :nth-child(6) {
+  animation-delay: 0.4s;
+}
+@keyframes popFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.965);
+  }
+}
+@keyframes popLine {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes popArt {
+  from {
+    transform: scale(1.07);
+  }
+}
+.pop.is-out .pop-card {
+  animation: popOut 0.28s var(--sx) forwards;
+}
+.pop.is-out::backdrop {
+  animation: popGone 0.28s var(--sx) forwards;
+}
+@keyframes popOut {
+  to {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+@keyframes popGone {
+  to {
+    opacity: 0;
+  }
+}
+@media (max-width: 560px), (max-width: 860px) and (min-height: 501px), (max-width: 1100px) and (orientation: portrait) {
+  .pop[open] {
+    place-items: start center;
+  }
+  .pop-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    margin: 20px 0;
+  }
+  .pop-art {
+    aspect-ratio: 16 / 9;
+  }
+  .pop-form {
+    grid-area: auto;
+    padding: 24px 12px 16px;
+  }
+  .pop-thanks {
+    grid-area: auto;
+    padding: 28px 14px 18px;
+  }
+  .pt-sign {
+    margin-top: 22px;
+    padding-top: 16px;
+  }
+  .pop.is-done .pop-form {
+    display: none;
+  }
+  .pop.is-done .pop-art {
+    aspect-ratio: 1;
+  }
+  .pop.is-done .pop-card {
+    align-self: center;
+  }
+  .pop-title {
+    font-size: clamp(27px, 7.6vw, 34px);
+  }
+  .pop-x {
+    right: 18px;
+    top: 18px;
+    background: rgba(28, 8, 14, 0.55);
+  }
+}
+@media (max-width: 520px) {
+  .pop-fields {
+    grid-template-columns: 1fr;
+  }
+  .pop-f.wide {
+    grid-column: auto;
+  }
+}
+@media (max-width: 420px) {
+  .pop-fields {
+    gap: 14px 12px;
+  }
+  .pop-f .gl-i {
+    padding: 0 18px;
+  }
+  .gl-s select {
+    padding-right: 36px !important;
+  }
+  .gl-s svg {
+    right: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop-card,
+  .pop-art img,
+  .pop-form > *,
+  .pop::backdrop {
+    animation: none !important;
+  }
+  .mv-t,
+  .mv-q::before,
+  .mv-art img,
+  .pop-coin,
+  .pt-main > *,
+  .pt-sign,
+  .pop-form {
+    transition: none !important;
+  }
+}
+@media (pointer: coarse) {
+  html.pop-on {
+    overflow: hidden;
+  }
+}

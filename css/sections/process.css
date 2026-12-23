@@ -1,0 +1,321 @@
+/* ======================================================== 04 · how we work (Romir's Figma frame, Dec 2026)
+   one liquid-glass card on the fluted room: the headline and its line at the top left, one step at a time at the bottom
+   left on the same line as the dots, the coin in its finder at the right. The room stays green; the step's name
+   rolls up as the coin turns. */
+.fw6 {
+  --tx: #fcf8ec;
+  --r1: #12382d;
+  --r2: #061a14;
+  --rg: rgba(110, 180, 150, 0.28);
+  --c2: rgba(4, 26, 19, 0.34);
+  position: relative;
+  color: var(--tx);
+  overflow: hidden;
+  background:
+    var(--grain), radial-gradient(60% 70% at 72% 18%, var(--rg), rgba(0, 0, 0, 0) 70%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 240, 235, 0.06) 0 1.5px,
+      rgba(0, 0, 0, 0) 1.5px 7px,
+      rgba(0, 0, 0, 0.2) 7px 13px,
+      rgba(0, 0, 0, 0) 13px 15px
+    ),
+    linear-gradient(180deg, var(--r1), var(--r2));
+  background-size:
+    160px 160px,
+    auto,
+    auto,
+    auto;
+}
+/* the two cards of the page (Process, Your move) are the same size: margin to margin, and one window tall together with the room round them */
+.fw6,
+.mv {
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--vp) 0;
+}
+.fw6-card,
+.mv-card {
+  margin: 0 var(--gut);
+  min-height: min(calc(860px * var(--k)), calc(100vh - 2 * var(--vp)));
+  min-height: min(calc(860px * var(--k)), calc(100svh - 2 * var(--vp)));
+}
+.fw6-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(20px, 2.6vw, 40px);
+  padding: 12px;
+  background: var(--c2);
+}
+.fw6-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  row-gap: 40px;
+  padding: calc(var(--cpad) - 12px) 0 calc(var(--cpad) - 12px) calc(var(--cpad) - 12px);
+}
+.fw6 .t-h2 {
+  color: var(--tx);
+  max-width: none;
+  text-wrap: wrap;
+}
+.hw-l {
+  display: block;
+  white-space: nowrap;
+} /* two long lines: the heading runs out toward the coin */
+.fw6 .t-lead {
+  max-width: 27em;
+  margin-top: clamp(14px, 2vh, 20px);
+  color: rgba(252, 236, 230, 0.76);
+}
+.fw6-list {
+  --nm: clamp(30px, 2.7vw, 42px);
+  --nw: calc(var(--nm) * 1.57);
+  display: grid;
+}
+.fw6-t {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.fw6-t.is-on,
+.fw6-t.is-out {
+  visibility: visible;
+}
+.fw6-name {
+  overflow: hidden;
+  font: 400 var(--nm)/1.24 var(--f-head);
+  letter-spacing: -0.02em;
+  color: var(--tx);
+}
+.fw6-name > span {
+  display: inline-block;
+  transform: translateY(104%);
+}
+.fw6-n {
+  display: inline-block;
+  width: var(--nw);
+  font-style: normal;
+  font-variant-numeric: lining-nums;
+}
+.fw6-p {
+  min-height: 3.2em;
+  margin-top: 4px;
+  padding-left: var(--nw);
+  max-width: calc(var(--nw) + 25em);
+  font: 400 16px/1.6 var(--f-body);
+  color: rgba(252, 236, 230, 0.82);
+  opacity: 0;
+  transform: translateY(10px);
+} /* room for two lines, so nothing shifts as the steps turn */
+.fw6-t.is-on .fw6-name > span {
+  transform: none;
+  transition: transform 0.62s var(--ease) 0.08s;
+}
+.fw6-t.is-on .fw6-p {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.42s var(--ease) 0.16s,
+    transform 0.6s var(--ease) 0.14s;
+}
+.fw6-t.is-out .fw6-name > span {
+  transform: translateY(-104%);
+  transition: transform 0.4s var(--sx);
+}
+.fw6-t.is-out .fw6-p {
+  opacity: 0;
+  transform: none;
+  transition: opacity 0.25s linear;
+}
+.fw6-panel {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  row-gap: clamp(14px, 2.5vh, 26px);
+  padding: clamp(40px, 7vh, 72px) 24px;
+  background: none !important;
+  box-shadow: none !important;
+}
+.fw6-finder {
+  position: relative;
+  width: min(74%, clamp(230px, min(26vw, 41.6vh), 400px));
+  aspect-ratio: 1;
+}
+.fw6-finder .br {
+  position: absolute;
+  width: 15%;
+  height: 15%;
+  border: 1.5px solid rgba(252, 236, 230, 0.5);
+}
+.br-tl {
+  left: 0;
+  top: 0;
+  border-right: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: 12px 0 0 0;
+}
+.br-tr {
+  right: 0;
+  top: 0;
+  border-left: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: 0 12px 0 0;
+}
+.br-bl {
+  left: 0;
+  bottom: 0;
+  border-right: 0 !important;
+  border-top: 0 !important;
+  border-radius: 0 0 0 12px;
+}
+.br-br {
+  right: 0;
+  bottom: 0;
+  border-left: 0 !important;
+  border-top: 0 !important;
+  border-radius: 0 0 12px 0;
+}
+#frameCv {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+}
+.fw6-dots {
+  display: flex;
+  align-items: center;
+}
+.fw6-dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: width 0.45s var(--sx);
+} /* a comfortable target round each small dot */
+.fw6-dot i {
+  position: relative;
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(252, 248, 236, 0.75);
+  overflow: hidden;
+  transition:
+    width 0.45s var(--sx),
+    background 0.3s var(--sx);
+}
+.fw6-dot i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--beige);
+  transform: scaleX(var(--pg, 0));
+  transform-origin: 0 50%;
+  opacity: 0;
+}
+.fw6-dot:hover i {
+  background: rgba(252, 248, 236, 0.3);
+}
+.fw6-dot.is-on {
+  width: 54px;
+}
+.fw6-dot.is-on i {
+  width: 38px;
+  background: none;
+} /* the step in play: a short bar that fills until the next one */
+.fw6-dot.is-on i::after {
+  opacity: 1;
+}
+.fw6:not(.is-run) .fw6-dot.is-on i {
+  background: var(--beige);
+}
+.fw6-dot:focus-visible {
+  outline: 2px solid var(--beige);
+  outline-offset: 0;
+  border-radius: 999px;
+}
+/* arriving: the words, the pane and the steps rise in once */
+.fw6.anim .fw6-panel,
+.fw6.anim .fw6-list {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.8s var(--sx),
+    transform 1s var(--sx);
+}
+.fw6.anim.is-in .fw6-panel,
+.fw6.anim.is-in .fw6-list {
+  opacity: 1;
+  transform: none;
+}
+.fw6.is-in .fw6-panel {
+  transition-delay: 0.18s;
+}
+.fw6.is-in .fw6-list {
+  transition-delay: 0.3s;
+}
+@media (max-width: 560px), (max-width: 860px) and (min-height: 501px), (max-width: 1100px) and (orientation: portrait) {
+  .fw6 {
+    padding: var(--sec) 0;
+    min-height: 0;
+  }
+  .fw6-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    row-gap: 12px;
+  }
+  .fw6-copy {
+    display: contents;
+  }
+  .fw6-head {
+    padding: 28px calc(var(--cpad) - 12px) 0;
+  }
+  .fw6-panel {
+    order: 1;
+    padding: 28px 16px 12px;
+  }
+  .fw6-finder {
+    width: min(64vw, 270px);
+  }
+  .fw6-list {
+    order: 2;
+    --nm: 30px;
+    padding: 0 calc(var(--cpad) - 12px) 20px;
+  }
+  .hw-l {
+    display: inline;
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold {
+    transform: none !important;
+    border-radius: 0 !important;
+  }
+  .rise > :first-child {
+    transform: none !important;
+  }
+  .rise > :first-child::after {
+    content: none;
+  }
+  .rv {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .fw6,
+  .fw6-name > span,
+  .fw6-p,
+  .fw6-dot,
+  .fw6-dot i,
+  .mc-t {
+    transition: none !important;
+  }
+}

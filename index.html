@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" class="no-intro">
+<head>
+<meta charset="utf-8">
+<style>@view-transition { navigation: auto; }</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WealthIQ · Beyond returns. Towards your aspirations.</title>
+<meta name="description" content="A considered approach to capital, investments and financial interests, shaped around your priorities, your family and the future you envision.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Caveat:wght@500&family=Inter:wght@400;500&family=Source+Sans+3:wght@500;600&display=swap" rel="stylesheet">
+<!-- order matters: later files override earlier ones -->
+<link rel="stylesheet" href="css/base/foundation.css?v=81">
+<link rel="stylesheet" href="css/base/liquid-glass.css?v=81">
+<link rel="stylesheet" href="css/sections/hero.css?v=81">
+<link rel="stylesheet" href="css/sections/life-moments.css?v=81">
+<link rel="stylesheet" href="css/sections/process.css?v=81">
+<link rel="stylesheet" href="css/sections/your-move.css?v=81">
+<link rel="stylesheet" href="css/base/motion.css?v=81">
+<link rel="stylesheet" href="css/sections/footer.css?v=81">
+<link rel="stylesheet" href="css/base/finish.css?v=81">
+<link rel="stylesheet" href="css/sections/founders.css?v=10">
+<link rel="stylesheet" href="css/sections/call-form.css?v=10">
+<link rel="stylesheet" href="css/sections/chess.css?v=9">
+<link rel="stylesheet" href="css/responsive/mobile.css?v=16">
+<link rel="stylesheet" href="css/responsive/screens.css?v=4">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/+esm", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/" } }</script>
+</head>
+<body>
+<!-- ============ 01 · hero (js/coins/hero/hero.js): a sheet of reeded glass with one long maroon light behind it; the bronze coin spins in
+     from the right and stays hovering in front of it; a torch follows the pointer and lights all three; the words and the coin share
+     one middle line: the coin stands halfway between the end of the headline and the right margin, as tall as the words beside it ============ -->
+<section class="hx" id="roll" aria-labelledby="hxH">
+  <canvas id="heroCv" aria-hidden="true"></canvas>
+  <header class="hx-nav">
+    <a class="hx-logo" href="#roll" aria-label="WIQ, back to top"><span class="hx-mark"></span></a>
+    <nav class="hx-links" aria-label="Sections"><a href="#how">Process</a><a href="#founders">Leadership</a><a href="#about">About</a></nav>
+    <a class="hx-top" href="#login"><span>Members login</span><span aria-hidden="true">→</span></a>
+  </header>
+  <div class="hx-in">
+    <h1 class="hx-title" id="hxH"><span class="hx-l">Beyond returns.</span> <b class="hx-l hx-l2">Towards your aspirations.</b></h1>
+    <p class="hx-lead">A considered approach to capital, investments and financial interests, shaped around your priorities, your family and the future you envision.</p>
+    <a class="hx-btn" href="#move"><span>Request a conversation</span><span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<main>
+  <!-- ============ 02 · the five pieces (Romir's design, Dec 2026): the section holds still while the page is scrolled and the scroll
+       takes it through five steps, one for each piece: headline, line and dots at the left, the piece in focus in the row, and a
+       handwritten note that points to it. A dot goes to its own step. (js/sections/chess.js, css/sections/chess.css) ============ -->
+  <section class="cm" id="game" aria-label="Know what matters">
+    <div class="cm-pin"><div class="cm-in">
+      <div class="cm-copy">
+        <div class="cm-set">
+          <div class="cm-c is-on"><h2 class="t-h2">Know what <b>matters.</b></h2><p class="t-lead">Every move begins with a purpose. Every wealth strategy needs one too.</p></div>
+          <div class="cm-c"><h2 class="t-h2">Think <b>differently.</b></h2><p class="t-lead">The knight moves beyond the obvious, finding possibilities others may overlook.</p></div>
+          <div class="cm-c"><h2 class="t-h2">See the <b>angles.</b></h2><p class="t-lead">The bishop sees the board diagonally, connecting positions across the game.</p></div>
+          <div class="cm-c"><h2 class="t-h2">Build your <b>position.</b></h2><p class="t-lead">The rook moves with strength and direction, holding its ground across the board.</p></div>
+          <div class="cm-c"><h2 class="t-h2">Play with <b>perspective.</b></h2><p class="t-lead">The queen brings range and flexibility to every position.</p></div>
+        </div>
+        <div class="tl" role="group" aria-label="The five pieces"><button class="tl-dot is-on" type="button" aria-label="Know what matters" aria-pressed="true"><i></i></button><button class="tl-dot" type="button" aria-label="Think differently" aria-pressed="false"><i></i></button><button class="tl-dot" type="button" aria-label="See the angles" aria-pressed="false"><i></i></button><button class="tl-dot" type="button" aria-label="Build your position" aria-pressed="false"><i></i></button><button class="tl-dot" type="button" aria-label="Play with perspective" aria-pressed="false"><i></i></button></div>
+      </div>
+      <div class="cm-row" role="img" aria-label="Five rose gold chess pieces in a row: rook, knight, bishop, queen and king">
+        <img class="cm-pc" src="assets/pieces/rook.webp?v=1" alt="" width="550" height="664" style="--x:482.6;--y:384.2;--w:192.5;--h:232.4;--ox:34.9%;--oy:87.7%;--n:0" data-cx="549.8" data-top="386.0" draggable="false" decoding="async">
+        <img class="cm-pc" src="assets/pieces/knight.webp?v=1" alt="" width="536" height="772" style="--x:648.3;--y:345;--w:187.6;--h:270.2;--ox:34.5%;--oy:89.4%;--n:1" data-cx="713.1" data-top="343.8" draggable="false" decoding="async">
+        <img class="cm-pc" src="assets/pieces/bishop.webp?v=1" alt="" width="544" height="780" style="--x:810.7;--y:342.7;--w:190.4;--h:273;--ox:34.7%;--oy:89.5%;--n:2" data-cx="876.9" data-top="341.3" draggable="false" decoding="async">
+        <img class="cm-pc" src="assets/pieces/queen.webp?v=1" alt="" width="550" height="866" style="--x:974.2;--y:313.6;--w:192.5;--h:303.1;--ox:34.9%;--oy:90.5%;--n:3" data-cx="1041.4" data-top="309.8" draggable="false" decoding="async">
+        <img class="cm-pc" src="assets/pieces/king.webp?v=1" alt="" width="548" height="908" style="--x:1138.9;--y:297.9;--w:191.8;--h:317.8;--ox:34.9%;--oy:91%;--n:4" data-cx="1205.7" data-top="292.9" draggable="false" decoding="async">
+      </div>
+      <svg class="cm-arrow" aria-hidden="true"><g><path class="st" pathLength="1"/><path class="hd" pathLength="1"/></g><g><path class="st" pathLength="1"/><path class="hd" pathLength="1"/></g><g><path class="st" pathLength="1"/><path class="hd" pathLength="1"/></g><g><path class="st" pathLength="1"/><path class="hd" pathLength="1"/></g><g><path class="st" pathLength="1"/><path class="hd" pathLength="1"/></g></svg>
+      <p class="cm-note"><span>The king defines the objective. </span><span>Keep what matters at the centre </span><span>of every decision.</span></p>
+      <p class="cm-note"><span>Look beyond the immediate move. </span><span>Anticipate the opportunities ahead.</span></p>
+      <p class="cm-note"><span>Understand how businesses, </span><span>properties and investments </span><span>influence one another.</span></p>
+      <p class="cm-note"><span>Create structure around your wealth. </span><span>Balance opportunity with protection.</span></p>
+      <p class="cm-note"><span>Align today’s decisions </span><span>with tomorrow’s ambitions.</span></p>
+    </div></div>
+  </section>
+
+  <!-- ============ 03 · life moments (Romir's Figma frame, Dec 2026): the headline, the five moments and the line at the left; a
+       film of five photographs down the right edge. Every few seconds the next moment comes up: its name darkens, its question takes the place of the last one, the
+       copper coin rolls down to it and turns over to its icon, and its photograph moves into the middle frame.
+       Resting the hand on a name goes straight to it and holds it there. (js/sections/main.js; the coin is js/coins/section-coins.js) ============ -->
+  <div class="rise">   <!-- the next section rises over this one as a sheet -->
+  <section class="mc" id="moments" aria-labelledby="moH">
+    <div class="mc-copy">
+      <h2 class="t-h2" id="moH"><span class="hw-l">Every chapter in life</span> <span class="hw-l">asks something different</span> <span class="hw-l"><b>about your wealth.</b></span></h2>
+      <div class="mc-sel">
+        <ol class="mc-list">
+          <li class="mc-row is-on"><button type="button" class="mc-q" aria-current="true"><span class="mc-t">Career Transition</span></button></li>
+          <li class="mc-row"><button type="button" class="mc-q"><span class="mc-t">Education Abroad</span></button></li>
+          <li class="mc-row"><button type="button" class="mc-q"><span class="mc-t">Business Expansion</span></button></li>
+          <li class="mc-row"><button type="button" class="mc-q"><span class="mc-t">The Next Chapter</span></button></li>
+          <li class="mc-row"><button type="button" class="mc-q"><span class="mc-t">Family &amp; Succession</span></button></li>
+        </ol>
+        <canvas id="momentCv" aria-hidden="true"></canvas>
+      </div>
+      <div class="mc-subs">
+        <p class="t-lead mc-sub is-on">If your title changed tomorrow, what would stay with you?</p>
+        <p class="t-lead mc-sub">Is your wealth ready to be spent in another currency?</p>
+        <p class="t-lead mc-sub">How much of your family’s future rests on one business?</p>
+        <p class="t-lead mc-sub">When you step back, what do you step into?</p>
+        <p class="t-lead mc-sub">Does your family know what you intend?</p>
+      </div>
+      <div class="mc-foot"><div class="tl" role="group" aria-label="Moments"><button class="tl-dot is-on" type="button" aria-label="Career Transition"><i></i></button><button class="tl-dot" type="button" aria-label="Education Abroad"><i></i></button><button class="tl-dot" type="button" aria-label="Business Expansion"><i></i></button><button class="tl-dot" type="button" aria-label="The Next Chapter"><i></i></button><button class="tl-dot" type="button" aria-label="Family &amp; Succession"><i></i></button></div></div>
+    </div>
+    <div class="mc-film">
+      <figure class="mc-ph"><img src="assets/moments/career.jpg?v=2" alt="Two people arranging handwritten notes on a sunlit wall" style="object-position: 50% 30%" loading="lazy" decoding="async"></figure>
+      <figure class="mc-ph"><img src="assets/moments/education.jpg?v=2" alt="Students in an old wood-panelled lecture hall" style="object-position: 50% 68%" loading="lazy" decoding="async"></figure>
+      <figure class="mc-ph"><img src="assets/moments/expansion.jpg?v=2" alt="Two people in a dark wood-panelled lounge, one seated, one walking through" style="object-position: 50% 72%" loading="lazy" decoding="async"></figure>
+      <figure class="mc-ph"><img src="assets/moments/chapter.jpg?v=2" alt="Hands turning the page of a large book in warm light" style="object-position: 50% 4%" loading="lazy" decoding="async"></figure>
+      <figure class="mc-ph"><img src="assets/moments/family.jpg?v=2" alt="Golden chess pieces on a maroon and cream board, their shadows on the wall" style="object-position: 50% 66%" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+
+  <!-- ============ 04 · how we work (Romir's Figma frame, Dec 2026): one liquid-glass card; the headline and its line at the top
+       left, one step at a time at the bottom left, the coin in its finder and the dots at the right. The step's name rolls
+       up as the coin turns to it. The glass stays green throughout (js/effects/glass.js).
+       The steps play in a loop; a dot chooses one. ============ -->
+  <section class="fw6 fold" id="how" data-step="0" aria-labelledby="hwH">
+    <div class="fw6-card lgc">
+      <div class="fw6-copy">
+        <div class="fw6-head">
+          <h2 class="t-h2" id="hwH"><span class="hw-l">Here’s the plan <b>we play</b></span> <span class="hw-l"><b>with you.</b></span></h2>
+          <p class="t-lead">Every financial interest has a role to play. The right approach brings them together around a common purpose.</p>
+        </div>
+        <ol class="fw6-list">
+          <li class="fw6-t is-on"><p class="fw6-name"><span><i class="fw6-n">01.</i>Aspire</span></p><p class="fw6-p">Say what your wealth is for. We turn it into outcomes you can name.</p></li>
+          <li class="fw6-t"><p class="fw6-name"><span><i class="fw6-n">02.</i>Assess</span></p><p class="fw6-p">Understand your capital, investments, exposures and opportunities.</p></li>
+          <li class="fw6-t"><p class="fw6-name"><span><i class="fw6-n">03.</i>Accord</span></p><p class="fw6-p">Bring your investments and the right specialists together around what we agree, in writing.</p></li>
+          <li class="fw6-t"><p class="fw6-name"><span><i class="fw6-n">04.</i>Review</span></p><p class="fw6-p">Meet again when life changes, not only when markets do.</p></li>
+        </ol>
+      </div>
+      <div class="fw6-panel lgc-in">
+        <div class="fw6-finder"><canvas id="frameCv" role="img" aria-label="The WIQ coin, turning to show each step"></canvas><i class="br br-tl"></i><i class="br br-tr"></i><i class="br br-bl"></i><i class="br br-br"></i></div>
+        <div class="fw6-dots" role="group" aria-label="Steps"><button class="fw6-dot is-on" type="button" aria-label="Aspire" aria-pressed="true"><i></i></button><button class="fw6-dot" type="button" aria-label="Assess" aria-pressed="false"><i></i></button><button class="fw6-dot" type="button" aria-label="Accord" aria-pressed="false"><i></i></button><button class="fw6-dot" type="button" aria-label="Review" aria-pressed="false"><i></i></button></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- ============ founders: an artboard of five portraits; drag, swipe or scroll sideways and the founder at the
+       centre opens, a white panel unfolding beside the photograph ============ -->
+  <div class="rise">
+  <section class="fdr" id="founders" aria-labelledby="fdrH">
+    <div class="fdr-head">
+      <h2 class="t-h2" id="fdrH"><span class="hw-l">Experience.</span> <span class="hw-l">Perspective. <b>Alignment.</b></span></h2>
+      <p class="t-lead">Decades of experience across private wealth, investments and financial markets. United by a shared perspective and a commitment to informed decision-making.</p>
+    </div>
+    <!-- each open card says four things only: designation, name, years, companies -->
+    <div class="fdr-stage" tabindex="0" aria-label="Founders. Drag or scroll sideways to move between them.">
+      <ol class="fdr-track">
+        <li class="fdr-item is-on" data-i="0"><div class="fdr-card"><div class="fdr-photo"><img src="assets/founders/chirag-card.jpg?v=4" alt="Chirag Gandhi, Founder and CEO" draggable="false"><span class="fdr-cap">Chirag Gandhi</span><div class="fdr-info"><p class="fdr-role">Founder &amp; CEO</p><h3 class="fdr-name">Chirag Gandhi</h3><ul class="fdr-cv"><li class="fdr-y">21 years</li><li>Julius Baer · 360 ONE · Standard Chartered · Dezerv</li></ul></div></div></div></li>
+        <li class="fdr-item" data-i="1"><div class="fdr-card"><div class="fdr-photo"><img src="assets/founders/nishant-card.jpg?v=2" alt="Nishant Ahuja, Co-Founder and CPO" draggable="false"><span class="fdr-cap">Nishant Ahuja</span><div class="fdr-info"><p class="fdr-role">Co-Founder &amp; CPO</p><h3 class="fdr-name">Nishant Ahuja</h3><ul class="fdr-cv"><li class="fdr-y">17 years</li><li>Julius Baer · 360 ONE · HDFC Bank · Dezerv</li></ul></div></div></div></li>
+        <li class="fdr-item" data-i="2"><div class="fdr-card"><div class="fdr-photo"><img src="assets/founders/gaurav-card.jpg" alt="Gaurav Vijay, Group Head, Governance, Risk and Finance" draggable="false"><span class="fdr-cap">Gaurav Vijay</span><div class="fdr-info"><p class="fdr-role">Group Head, Governance, Risk &amp; Finance</p><h3 class="fdr-name">Gaurav Vijay</h3><ul class="fdr-cv"><li class="fdr-y">27 years</li><li>SBI · ICICI Bank · Bank Sohar</li></ul></div></div></div></li>
+        <li class="fdr-item" data-i="3"><div class="fdr-card"><div class="fdr-photo"><img src="assets/founders/nitika-card.jpg?v=2" alt="Nitika Chadha, Chief of Staff, Training and Development" draggable="false"><span class="fdr-cap">Nitika Chadha</span><div class="fdr-info"><p class="fdr-role">Chief of Staff, Training &amp; Development</p><h3 class="fdr-name">Nitika Chadha</h3><ul class="fdr-cv"><li class="fdr-y">22 years</li><li>Standard Chartered · 360 ONE</li></ul></div></div></div></li>
+        <li class="fdr-item" data-i="4"><div class="fdr-card"><div class="fdr-photo"><img src="assets/founders/raman-card.jpg?v=2" alt="Raman Chandna, Executive Director and Founding Partner" draggable="false"><span class="fdr-cap">Raman Chandna</span><div class="fdr-info"><p class="fdr-role">Executive Director &amp; Founding Partner</p><h3 class="fdr-name">Raman Chandna</h3><ul class="fdr-cv"><li class="fdr-y">17 years</li><li>Avendus Wealth · Kotak Private Bank · Edelweiss</li></ul></div></div></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 06 · your move: the green glass wall, one frosted card split in two: a photograph at the left, the words at the
+       right. The four questions stand in a list, as the five moments do, and come forward one by one beside one photograph.
+       The button opens the call form, which says thank you in the same pop-up (js/sections/your-move.js, css/sections/call-form.css) ============ -->
+  <section class="mv fold" id="move" aria-labelledby="mvH">
+    <div class="mv-card lgc">
+      <div class="mv-art">
+        <img class="is-on" src="assets/move/chairs.jpg?v=2" alt="Tan leather chairs along a walnut table in late afternoon sun" style="object-position: 62% 50%" loading="lazy" decoding="async">
+      </div>
+      <div class="mv-words">
+        <div class="mv-main">
+          <h2 class="t-h2 mv-title" id="mvH"><span class="hw-l">Think beyond <b>the numbers</b></span></h2>
+          <div class="mv-ask">
+            <ol class="mv-list">
+              <li class="mv-q is-on"><button type="button" aria-current="true"><span class="mv-t">Who has your wealth access if you are not around?</span></button></li>
+              <li class="mv-q"><button type="button"><span class="mv-t">ESOPs and EPF, both are tied to your employer. What happens when you leave?</span></button></li>
+              <li class="mv-q"><button type="button"><span class="mv-t">Medical inflation is 3× general inflation. Is your cover keeping pace?</span></button></li>
+              <li class="mv-q"><button type="button"><span class="mv-t">A senior-level job search can take 6–12 months. Are you prepared?</span></button></li>
+            </ol>
+            <div class="tl" role="group" aria-label="Questions"><button class="tl-dot is-on" type="button" aria-label="Question 1"><i></i></button><button class="tl-dot" type="button" aria-label="Question 2"><i></i></button><button class="tl-dot" type="button" aria-label="Question 3"><i></i></button><button class="tl-dot" type="button" aria-label="Question 4"><i></i></button></div>
+            <button class="mv-btn mv-go" type="button" aria-haspopup="dialog"><span>Request a conversation</span><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <p class="mv-sm">For individuals and families with ₹5 Cr+</p>
+      </div>
+    </div>
+  </section>
+  </div>
+</main>
+
+
+<!-- ============ footer ============ -->
+<footer class="ft" id="about">
+  <div class="ft-sheet">
+    <div class="ft-main">
+      <div>
+        <p class="ft-word" aria-label="WIQcapital">WIQcapital<sup aria-hidden="true">™</sup></p>
+        <p class="ft-line">Wealth that works <b>for the life you want.</b></p>
+      </div>
+      <div class="ft-cols">
+        <div class="ft-col"><p class="ft-k">About</p><a href="#founders">Team</a><span>Careers</span><span>FAQs</span><span>Blog</span><span>Investment philosophy</span><span>ESOP portal</span></div>
+        <div class="ft-col"><p class="ft-k">About</p><span>ODR portal</span><span>Privacy</span><span>Returns &amp; Cancellation</span><span>Security</span><span>KYC check</span><span>Scheme documents</span><span>Fraud notice</span></div>
+        <div class="ft-col"><p class="ft-k">Contact</p><a class="u" href="mailto:office@wiq.co.in">office@wiq.co.in</a><p class="ft-k ft-k2">Offices</p><span>Delhi | Bengaluru</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ft-base">
+    <div class="ft-legal"><span>© 2026 WIQ Capital</span><nav class="ft-links" aria-label="Policies"><a href="#">Terms &amp; Conditions</a><a href="#">Privacy notice</a><a href="#">Disclosures</a><a href="#">Grievance redressal</a></nav></div>
+    <div class="ft-fine">
+      <p>WIQ Capital · AMFI-registered Mutual Fund Distributor · ARN-368030 · APMI-registered PMS Distributor · APRN10203. Mutual Fund investments are subject to market risks, read all scheme related documents carefully. PMS investments are subject to market risks; the minimum investment is ₹50 lakh. WIQ is not a SEBI-registered investment adviser.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ "Where can we reach you?": a small round button at the lower right opens it over the page, which blurs behind it
+     (js/sections/your-move.js, css/sections/call-form.css) ============ -->
+<dialog class="pop" id="call" aria-labelledby="callH" data-lenis-prevent>
+  <div class="pop-card">
+    <button class="pop-x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.500 3.500l9 9M12.500 3.500l-9 9"/></svg></button>
+    <div class="pop-art"><img src="assets/move/reach.jpg?v=1" alt="A hand holding a phone in warm window light" style="object-position: 50% 46%" decoding="async"><div class="pop-coin" aria-hidden="true"><canvas></canvas></div></div>
+    <form class="pop-form">
+      <button class="pop-back" type="button"><span aria-hidden="true">←</span> <span>Back to the list</span></button>
+      <h2 class="pop-title" id="callH">Where can we reach you?</h2>
+      <div class="pop-fields">
+        <p class="pop-f wide"><label for="cName">Your name</label><input class="gl-i" id="cName" name="name" type="text" placeholder="Full name" autocomplete="name" maxlength="80" required></p>
+        <p class="pop-f"><label for="cTel">Mobile</label><input class="gl-i" id="cTel" name="mobile" type="tel" value="+91 " autocomplete="tel" inputmode="tel" maxlength="20" pattern="\+?[0-9][0-9 \-]{8,18}" required></p>
+        <p class="pop-f"><label for="cWealth">Investable wealth <i>(optional)</i></label><span class="gl-s"><select class="gl-i" id="cWealth" name="wealth"><option value="">Choose a range</option><option>₹5–10 Cr</option><option>₹10–25 Cr</option><option>₹25–50 Cr</option><option>₹50 Cr+</option></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span></p>
+      </div>
+      <label class="pop-ok"><input type="checkbox" name="ok" required><span class="pop-box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.500 8.300l3 3 6-6.500"/></svg></span><span>I agree that WIQ may use these details and my request to contact me by phone about this request. You can withdraw consent at any time.</span></label>
+      <button class="pop-btn" type="submit"><span>Request a conversation</span><span class="pop-arr" aria-hidden="true">→</span></button>
+      <p class="pop-note">A partner will call you within one working day.</p>
+    </form>
+    <!-- once the request has been sent: the photograph gives way to the coin, the form to these lines -->
+    <div class="pop-thanks" hidden>
+      <div class="pt-main">
+        <h2 class="pop-title" tabindex="-1">Thank you.</h2>
+        <p class="pt-lead">We look forward to speaking with you.</p>
+        <p class="pt-text">Your request has been received. A member of our team will be in touch shortly.</p>
+      </div>
+      <p class="pt-sign"><b>WIQcapital</b> – where capital meets intelligence</p>
+    </div>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/effects/halftone.js?v=2"></script>
+<script src="js/effects/film.js?v=6"></script>
+<script src="js/sections/main.js?v=50"></script>
+<script src="js/sections/chess.js?v=12"></script>
+<script src="js/effects/push.js?v=1"></script>
+<script src="js/effects/glass.js?v=4"></script>
+<script src="js/sections/founders.js?v=6"></script>
+<script src="js/sections/your-move.js?v=10"></script>
+<script type="module">
+import { hero } from './js/coins/hero/hero.js?v=11';
+hero({ section: '#roll', canvas: '#heroCv', nav: '.hx-nav', edge: '.hx-top', words: '.hx-in', title: '.hx-title', pills: '.none' }).catch((e) => console.warn('[hero]', e));
+</script>
+<script type="module" src="js/coins/section-coins.js?v=33"></script>
+</body>
+</html>

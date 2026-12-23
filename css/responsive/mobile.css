@@ -1,0 +1,320 @@
+/* ======================================================== phones and small tablets, one layout for the whole page
+   · pictures and the coloured rooms run from edge to edge: nothing floats in an empty band
+   · every word, field and button stands on one margin (--gut)
+   · one measure above and below the words of a section (--ms), and it is never doubled where two sections meet
+   Loaded last; the boundaries are those of css/responsive/screens.css. */
+@media (max-width: 560px), (max-width: 860px) and (min-height: 501px), (max-width: 1100px) and (orientation: portrait) {
+  :root {
+    --gut: 20px;
+    --ms: clamp(40px, 11.4vw, 60px);
+    --sec: var(--ms);
+  }
+
+  /* 03 · life moments */
+  .mc {
+    padding: 34px 0 30px;
+  }
+  .mc-film {
+    height: 80vw;
+    margin: 6px 0 0;
+  }
+  .mc-sel {
+    margin-top: 10px;
+    margin-bottom: 0;
+    padding: 12px 0;
+  }
+  .mc-q {
+    padding-top: 0.3em;
+    padding-bottom: 0.3em;
+  }
+  .mc-subs {
+    min-height: 0;
+    margin-top: 6px;
+  }
+  .mc-foot {
+    margin-top: 18px;
+    margin-right: var(--gut);
+    padding-top: 18px;
+  }
+
+  /* 04 · process and 06 · your move: the green room itself is the card */
+  .fw6,
+  .mv {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+  .fw6-card,
+  .mv-card {
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+    border-radius: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .fw6-card::before,
+  .mv-card::before {
+    content: none;
+  }
+  .fw6-card {
+    row-gap: 0;
+  }
+  .fw6-head {
+    padding: var(--ms) var(--gut) 0;
+  }
+  .fw6 .t-lead {
+    max-width: none;
+  }
+  .fw6-panel {
+    padding: 30px var(--gut) 18px;
+    row-gap: 18px;
+  }
+  .fw6-finder {
+    width: min(70vw, 340px);
+  }
+  .fw6-list {
+    padding: 0 var(--gut) var(--ms);
+  }
+  .mv-art {
+    border-radius: 0;
+    aspect-ratio: 5 / 4;
+  }
+  .mv-words {
+    padding: 32px var(--gut) 0;
+  }
+  .mv-main {
+    padding-bottom: 28px;
+  }
+  .mv-ask {
+    margin-top: 16px;
+  }
+  .mv .mv-title {
+    font-size: min(9.1cqw, 56px);
+  }
+  .mv-list {
+    row-gap: 2px;
+    margin-bottom: 12px;
+  }
+  .mv-q {
+    --in: 20px;
+  }
+  .mv .mv-go {
+    margin-top: 14px;
+  }
+  .mv-sm {
+    padding: 16px 0 20px;
+  }
+
+  /* the rooms still rise over the page and dim it, but flat and full width: a tilted sheet leaves slivers down the sides of a narrow screen */
+  .fold {
+    transform: none;
+    border-radius: 0;
+    will-change: auto;
+  }
+  .rise > .mc {
+    transform: none;
+  }
+
+  /* 05 · leadership */
+  .fdr {
+    --ow: min(76vw, 380px);
+    --w: min(38vw, 190px);
+    --gap: 12px;
+    padding: var(--ms) 0 calc(var(--ms) - 10px);
+  }
+  .fdr-head .t-lead {
+    max-width: none;
+  }
+  .fdr-stage {
+    margin-top: 18px;
+  }
+
+  /* the footer: the sheet fills the width, its last column opens into two so no half stays empty */
+  .ft {
+    padding: 0 0 28px;
+  }
+  .ft-sheet {
+    margin: 0;
+    padding: var(--ms) var(--gut) 0;
+    border-radius: 0;
+  }
+  .ft-main {
+    row-gap: 30px;
+    padding-bottom: 34px;
+  }
+  .ft-word {
+    font-size: clamp(52px, 16.6vw, 104px);
+  }
+  .ft-line {
+    margin-top: 18px;
+    text-wrap: balance;
+  }
+  .ft-cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 20px;
+    row-gap: 28px;
+    padding-top: 0;
+  }
+  .ft-k {
+    margin-bottom: 10px;
+  }
+  .ft-col a,
+  .ft-col span {
+    padding: 6px 0;
+    line-height: 1.35;
+  } /* a name on two lines still reads as one name */
+  .ft-col:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-template-rows: auto auto;
+    column-gap: 20px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(59, 7, 20, 0.14);
+  }
+  .ft-k2 {
+    margin-top: 0;
+  }
+  .ft-base {
+    padding-top: 26px;
+  }
+  .ft-links {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 0 28px;
+    width: 100%;
+  }
+  .ft-links a {
+    padding: 8px 0;
+  }
+  .ft-fine {
+    margin-top: 14px;
+  }
+  .ft-base > .rv {
+    opacity: 1;
+    transform: none;
+  } /* the legal lines are always there: at the very foot of the page they would never scroll far enough to be revealed */
+}
+@media (max-width: 374px) {
+  .hx-top {
+    padding: 12px 14px;
+    gap: 8px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+/* small tablets */
+@media (min-width: 681px) and (max-width: 860px) and (min-height: 501px),
+  (min-width: 681px) and (max-width: 1100px) and (orientation: portrait) {
+  .mc-film {
+    height: 62vw;
+  }
+  .mv-art {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* on an upright phone every section is exactly one window. The photograph, the coin and the
+   portrait take the height that is left once the words have theirs. The window is counted with the browser's bars away, and
+   --bar, the height those bars can cover, stays empty at the foot, so the next section never shows below the one you are on. */
+@media (max-width: 1100px) and (orientation: portrait) and (min-height: 560px) {
+  :root {
+    --win: 100vh;
+    --bar: 0px;
+  }
+  @supports (height: 100lvh) {
+    :root {
+      --win: 100lvh;
+      --bar: calc(100lvh - 100svh);
+    }
+  }
+  .cm {
+    height: calc(var(--win) + 5 * var(--step));
+  }
+  .cm-pin {
+    height: var(--win);
+  }
+  .mc {
+    display: flex;
+    flex-direction: column;
+    min-height: var(--win);
+    padding: clamp(22px, 3.8vh, 40px) 0 calc(clamp(14px, 2.4vh, 28px) + var(--bar));
+  }
+  .mc-film {
+    flex: 1 1 200px;
+    height: auto;
+    min-height: 190px;
+    max-height: 86vw;
+  }
+  .mc-sel {
+    margin-top: clamp(2px, 1vh, 14px);
+    padding: 6px 0;
+  }
+  .mc-q {
+    font-size: clamp(20px, 3.15vh, 25px);
+    padding-top: 0.24em;
+    padding-bottom: 0.24em;
+  }
+  .mc-subs {
+    margin-top: clamp(4px, 1vh, 14px);
+  }
+  .mc-foot {
+    margin-top: clamp(10px, 1.7vh, 20px);
+    padding-top: clamp(10px, 1.7vh, 20px);
+  }
+  .fw6-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: var(--win);
+    padding-bottom: var(--bar);
+  }
+  .fw6-head {
+    padding-top: clamp(30px, 6.4vh, 60px);
+  }
+  .fw6-panel {
+    padding: 16px var(--gut) 10px;
+    row-gap: 14px;
+  }
+  .fw6-finder {
+    width: clamp(170px, calc(var(--win) - var(--bar) - 462px), min(72vw, 420px));
+  }
+  .fw6-list {
+    padding-bottom: clamp(20px, 4vh, 44px);
+  }
+  .fdr {
+    --ow: min(76vw, 400px, max(210px, calc((var(--win) - var(--bar) - 324px) * 0.75)));
+    --w: min(38vw, calc(var(--ow) * 0.56));
+    min-height: var(--win);
+    padding: clamp(28px, 5.4vh, 60px) 0 calc(clamp(18px, 4vh, 44px) + var(--bar));
+  }
+  .fdr-stage {
+    margin: auto 0;
+  }
+  .mv-card {
+    display: flex;
+    flex-direction: column;
+    min-height: var(--win);
+    padding-bottom: var(--bar);
+  }
+  .mv-art {
+    flex: 1 1 150px;
+    min-height: 130px;
+    max-height: 92vw;
+    aspect-ratio: auto;
+  }
+  .mv-words {
+    flex: none;
+    padding-top: clamp(20px, 3.6vh, 34px);
+  }
+  .mv-main {
+    padding-bottom: clamp(14px, 2.8vh, 28px);
+  }
+  .mv-sm {
+    padding: 12px 0 14px;
+  }
+}

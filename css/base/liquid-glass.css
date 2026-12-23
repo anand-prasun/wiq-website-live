@@ -1,0 +1,138 @@
+/* ======================================================== liquid glass
+   .lg      clear glass: a thick, wet lens over whatever lies behind (nav)
+   .lg-ink  maroon glass for primary actions, .lg-green the same in green
+   .lgc     a glass card (How we work, Your move); .lgc-in a pane set inside one
+   Each is built from a soft backdrop blur, a bright rim that is strongest at the top, a darker lip at the bottom, an
+   inner glow and a gloss band across the top half, so it reads as a lens of liquid rather than a frosted panel. */
+.lg,
+.lg-ink,
+.lg-green {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.lg {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 255, 255, 0.16) 60%,
+    rgba(255, 255, 255, 0.26)
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(1.7) brightness(1.04);
+  backdrop-filter: blur(16px) saturate(1.7) brightness(1.04);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.38),
+    inset 0 -12px 20px -12px rgba(110, 80, 60, 0.22),
+    0 14px 34px -18px rgba(61, 20, 10, 0.4),
+    0 2px 6px -3px rgba(61, 20, 10, 0.2);
+}
+.lg-ink {
+  background: linear-gradient(180deg, rgba(122, 22, 54, 0.92), rgba(61, 0, 22, 0.96) 55%, rgba(78, 6, 32, 0.96));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 214, 226, 0.7),
+    inset 0 -2px 6px rgba(20, 0, 6, 0.45),
+    inset 0 0 0 1px rgba(255, 190, 208, 0.16),
+    0 14px 30px -14px rgba(61, 0, 22, 0.65),
+    0 3px 8px -4px rgba(61, 0, 22, 0.4);
+  color: #fcf8ec;
+}
+.lg-green {
+  background: linear-gradient(180deg, rgba(64, 120, 98, 0.7), rgba(20, 60, 46, 0.78) 55%, rgba(30, 78, 60, 0.8));
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 1px rgba(220, 255, 236, 0.6),
+    inset 0 -2px 6px rgba(0, 20, 12, 0.4),
+    inset 0 0 0 1px rgba(200, 255, 226, 0.16),
+    0 14px 30px -14px rgba(0, 30, 20, 0.7);
+  color: #f1f7f2;
+}
+.lg::before,
+.lg-ink::before,
+.lg-green::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 1px 1px 45% 1px;
+  border-radius: 999px 999px 40% 40% / 999px 999px 60% 60%;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  opacity: 0.55;
+}
+.lg-ink::before,
+.lg-green::before {
+  opacity: 0.32;
+}
+.lg-ink::after,
+.lg-green::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 10%;
+  right: 10%;
+  bottom: -40%;
+  height: 70%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 170, 196, 0.38), rgba(255, 170, 196, 0));
+  transition: opacity 0.5s var(--ease);
+}
+.lg-green::after {
+  background: radial-gradient(closest-side, rgba(170, 255, 214, 0.32), rgba(170, 255, 214, 0));
+}
+.lg-ink:hover::after,
+.lg-green:hover::after {
+  opacity: 0.5;
+}
+.lgc {
+  position: relative;
+  isolation: isolate;
+  border-radius: 28px;
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  backdrop-filter: blur(22px) saturate(1.35);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 30px 60px -40px rgba(255, 255, 255, 0.14),
+    0 50px 120px -50px rgba(0, 0, 0, 0.7),
+    0 2px 8px -4px rgba(0, 0, 0, 0.3);
+}
+.lgc::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0) 32%,
+    rgba(255, 255, 255, 0) 70%,
+    rgba(255, 255, 255, 0.06)
+  );
+}
+.lgc-in {
+  position: relative;
+  border-radius: 20px;
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.18));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 -24px 40px -30px rgba(0, 0, 0, 0.5);
+}
+
+/* the coin that travels from the front page to the first moment (js/coins/section-coins.js coinTraveler) */
+.coin-travel {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  visibility: hidden;
+}

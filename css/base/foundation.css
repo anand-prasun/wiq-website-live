@@ -1,0 +1,280 @@
+/* WIQ website V6 — sections 03 (life moments), 04 (how we work), founders, 05 (experience), 06 (the close), footer.
+   Sections 01 (hero) and 02 (chess) are built separately in 3D and only hold their place here.
+
+   One system for every section and page (after V5):
+   · one side margin (--gut): every headline, line and button starts on it and every right edge ends on it; it grows
+     with the screen but the content never spreads past 1440px
+   · one section head (.sh): the headline at the left, its lead line at the right, both on the same two columns
+   · one type scale: headline (Jost, the closing words a weight heavier), item name, lead, body, small-caps label
+   · V5's paper on every light section; the maroon section carries its fluted glass and a fine grain
+   · one easing for everything that moves, slow enough to follow */
+:root {
+  --maroon: #3d0016;
+  --maroon-2: #56081f;
+  --green: #14302a;
+  --blue: #19283e;
+  --beige: #fcf8ec;
+  --butter: #e6d6bc;
+  --paper: #f4eee0;
+  --ink: #0d0306;
+  --f-head: 'Jost', system-ui, sans-serif;
+  --f-sub: 'Source Sans 3', system-ui, sans-serif;
+  --f-body: 'Inter', system-ui, sans-serif;
+
+  --k: 1; /* how much larger everything is drawn on a big monitor (css/responsive/screens.css) */
+  --gut: max(
+    clamp(22px, 5.6vw, 96px),
+    calc((100vw - 1440px * var(--k)) / 2),
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
+  --sec: clamp(96px, 13vh, 150px);
+  --cgap: clamp(32px, 5.4vw, 104px);
+  --cpad: clamp(28px, 4.8vw, 72px); /* inside every card and the footer sheet: the second line text can start on */
+  --vp: clamp(44px, 7.4vh, 84px); /* above and below a card; card and room together fill one window */
+  --t-h2: clamp(36px, min(4.2vw, 7.6vh), calc(60px * var(--k)));
+  --t-name: clamp(24px, 2vw, calc(30px * var(--k)));
+  --t-lead: clamp(16px, 1.2vw, calc(18px * var(--k)));
+  --t-body: 16px;
+  --tex: image-set(url('../../assets/tex/paper-bg@1x.webp') 1x, url('../../assets/tex/paper-bg@2x.webp') 2x);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .9 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --ease: cubic-bezier(0.22, 0.61, 0.2, 1);
+  --sx: cubic-bezier(0.65, 0, 0.35, 1);
+}
+@media (max-width: 560px), (max-width: 860px) and (min-height: 501px), (max-width: 1100px) and (orientation: portrait) {
+  :root {
+    --gut: 20px;
+    --cpad: 22px;
+    --sec: clamp(72px, 10vh, 96px);
+    --t-h2: clamp(30px, 8.4vw, 38px);
+    --t-name: 24px;
+    --t-lead: 16px;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+/* from page to page the old one melts into the new (each page opts in at the top of its head; browsers that cannot do it simply change page) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+main,
+.ft {
+  overflow-x: clip;
+} /* the sheets lean a few px past the window as they rise */
+/* the marks of js/effects/push.js on a touch screen: a soft pull, never a stop */
+html.push {
+  scroll-snap-type: y proximity;
+}
+.sn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  scroll-snap-align: start;
+}
+.sn-e {
+  scroll-snap-align: end;
+}
+.sn-h {
+  height: 100vh;
+  height: 100lvh;
+  visibility: hidden;
+  scroll-snap-align: none;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+body {
+  margin: 0;
+  color: var(--maroon);
+  font: 400 16px/1.5 var(--f-body);
+  -webkit-font-smoothing: antialiased;
+  background:
+    linear-gradient(rgba(246, 241, 229, 0.42), rgba(246, 241, 229, 0.42)),
+    var(--tex) repeat,
+    var(--paper);
+  background-size:
+    auto,
+    320px 320px,
+    auto;
+}
+h1,
+h2,
+h3,
+p,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+ol,
+ul {
+  list-style: none;
+}
+a {
+  color: inherit;
+}
+canvas {
+  display: block;
+}
+.paper {
+  background:
+    linear-gradient(rgba(246, 241, 229, 0.42), rgba(246, 241, 229, 0.42)),
+    var(--tex) repeat,
+    var(--paper);
+  background-size:
+    auto,
+    320px 320px,
+    auto;
+}
+
+/* placeholders for the two 3D sections */
+.ph {
+  height: 100vh;
+  background: radial-gradient(120% 90% at 30% 20%, var(--maroon-2), var(--maroon) 55%, #26000d);
+}
+.ph-chess {
+  background: radial-gradient(120% 90% at 70% 30%, #22364f, var(--blue) 60%, #0f1827);
+}
+
+/* ---------- the type scale ---------- */
+.t-h2 {
+  margin: 0;
+  max-width: 12.5em;
+  font: 400 var(--t-h2)/1.03 var(--f-head);
+  letter-spacing: -0.03em;
+  word-spacing: 0.01em;
+  color: var(--maroon);
+  text-wrap: balance;
+}
+.t-h2 b {
+  font-weight: 500;
+}
+.t-lead {
+  max-width: 30em;
+  font: 400 var(--t-lead)/1.6 var(--f-body);
+  letter-spacing: -0.003em;
+  color: rgba(61, 0, 22, 0.78);
+  text-wrap: pretty;
+}
+
+/* ---------- the section head: headline left, lead right, on the same two columns everywhere ---------- */
+.sh {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--cgap);
+  align-items: end;
+}
+.sh > .t-lead,
+.sh > .ex-lines {
+  padding-bottom: 0.35em;
+}
+@media (max-width: 560px), (max-width: 860px) and (min-height: 501px), (max-width: 1100px) and (orientation: portrait) {
+  .sh {
+    grid-template-columns: 1fr;
+    row-gap: 18px;
+  }
+  .sh > .t-lead {
+    padding-bottom: 0;
+  }
+}
+
+/* ---------- the timeline: one for every section that plays by itself (the board, the moments, the process, the questions): a row of small
+   rings; the one in play opens into a bar that fills until the next. --tl-l is its line, --tl-f its fill */
+.tl {
+  --tl-l: rgba(252, 248, 236, 0.75);
+  --tl-f: var(--beige);
+  display: flex;
+  align-items: center;
+  margin-left: -8px;
+}
+.tl-dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: width 0.45s var(--sx);
+}
+.tl-dot i {
+  position: relative;
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--tl-l);
+  overflow: hidden;
+  transition: width 0.45s var(--sx);
+}
+.tl-dot i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tl-f);
+  transform: scaleX(var(--pg, 0));
+  transform-origin: 0 50%;
+  opacity: 0;
+}
+.tl-dot:hover i {
+  border-color: var(--tl-f);
+}
+.tl-dot.is-on {
+  width: 54px;
+}
+.tl-dot.is-on i {
+  width: 38px;
+}
+.tl-dot.is-on i::after {
+  opacity: 1;
+}
+.tl-dot:focus-visible {
+  outline: 2px solid var(--tl-f);
+  border-radius: 999px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-dot,
+  .tl-dot i {
+    transition: none !important;
+  }
+}
+
+/* the small arrow links */
+.mo-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font: 500 16px/1.4 var(--f-body);
+  color: var(--maroon);
+}
+.mo-more span,
+.cl-btn span:last-child {
+  display: inline-block;
+  transition: transform 0.5s var(--ease);
+}
+.mo-more:hover span,
+.cl-btn:hover span:last-child {
+  transform: translateX(5px);
+}

@@ -1,0 +1,179 @@
+/* ======================================================== footer (Romir's Figma frame E2)
+   a beige letterpress sheet on maroon, soft leaf light across it; the wordmark and line at the left, three short columns
+   at the right; the legal lines below on the maroon. The sheet stands on the site margin like the cards above it. */
+.ft {
+  position: relative;
+  padding: clamp(20px, 3.4vh, 32px) 0 clamp(36px, 6vh, 64px);
+  color: #f5ead9;
+  background:
+    url(../../assets/ft/maroon.jpg) center top / cover no-repeat,
+    #3a0612;
+}
+.ft a {
+  color: inherit;
+  text-decoration: none;
+}
+.ft-sheet {
+  position: relative;
+  margin: 0 var(--gut);
+  padding: clamp(48px, 9vh, 84px) var(--cpad) 0;
+  border-radius: 22px;
+  overflow: hidden;
+  color: #3b0714;
+  background:
+    url(../../assets/ft/sheet.jpg) center / cover no-repeat,
+    #eee3d0;
+  box-shadow:
+    0 34px 70px -34px rgba(0, 0, 0, 0.75),
+    0 2px 4px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(120, 90, 60, 0.18);
+}
+.ft-sheet::before {
+  content: none;
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  filter: blur(26px);
+  opacity: 0.5;
+  background:
+    radial-gradient(18% 26% at 22% 30%, rgba(92, 60, 40, 0.22), transparent 70%),
+    radial-gradient(14% 20% at 34% 62%, rgba(92, 60, 40, 0.16), transparent 70%),
+    radial-gradient(20% 24% at 58% 24%, rgba(92, 60, 40, 0.14), transparent 70%),
+    radial-gradient(16% 30% at 78% 58%, rgba(92, 60, 40, 0.2), transparent 70%),
+    radial-gradient(12% 18% at 92% 20%, rgba(92, 60, 40, 0.16), transparent 70%);
+}
+.ft-sheet > * {
+  position: relative;
+}
+.ft-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  column-gap: var(--cgap);
+  align-items: start;
+  padding-bottom: clamp(44px, 8vh, 76px);
+}
+.ft-word {
+  font: 500 clamp(52px, 7.2vw, 104px)/1 var(--f-head);
+  letter-spacing: -0.02em;
+  color: #3b0714;
+  text-shadow:
+    0 1px 0 rgba(255, 250, 240, 0.7),
+    0 -1px 0 rgba(40, 10, 10, 0.18);
+} /* pressed into the sheet */
+.ft-word sup {
+  font-size: 0.15em;
+  letter-spacing: 0;
+  vertical-align: top;
+  position: relative;
+  top: 0.5em;
+}
+.ft-line {
+  margin-top: clamp(22px, 4vh, 40px);
+  font: 400 var(--t-name)/1.2 var(--f-head);
+  letter-spacing: -0.01em;
+  color: #3b0714;
+}
+.ft-line b {
+  font-weight: 500;
+}
+.ft-cols {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  column-gap: 24px;
+  padding-top: 14px;
+}
+.ft-k2 {
+  margin-top: 22px;
+}
+.ft-k {
+  margin-bottom: 18px;
+  font: 600 12px/1 var(--f-sub);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8b5a52;
+}
+.ft-col a,
+.ft-col span {
+  display: block;
+  font: 400 16px/1.9 var(--f-body);
+  color: #3b0714;
+}
+.ft-col a {
+  transition: opacity 0.3s;
+}
+.ft-col a:hover {
+  opacity: 0.65;
+}
+.ft-col a.u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.ft-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: clamp(40px, 7vh, 72px);
+  padding: 26px 0 30px;
+  border-top: 1px solid rgba(59, 7, 20, 0.12);
+}
+.ft-row a {
+  font: 500 16px/1 var(--f-body);
+  color: #3b0714;
+}
+.ft-row a:first-child {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.ft-base {
+  padding: clamp(32px, 5.6vh, 52px) var(--gut) 0;
+}
+.ft-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 28px;
+  font: 400 15px/1.6 var(--f-body);
+  color: rgba(245, 234, 217, 0.86);
+}
+.ft-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+.ft-links a:hover,
+.ft-row a:hover {
+  opacity: 0.7;
+}
+.ft-fine {
+  display: grid;
+  gap: 6px;
+  margin-top: 26px;
+  max-width: 78em;
+  font: 400 13px/1.65 var(--f-body);
+  color: rgba(245, 234, 217, 0.66);
+}
+@media (max-width: 560px), (max-width: 860px) and (min-height: 501px), (max-width: 1100px) and (orientation: portrait) {
+  .ft-main {
+    grid-template-columns: 1fr;
+    row-gap: 36px;
+  }
+  .ft-cols {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 28px;
+    justify-content: start;
+    column-gap: 40px;
+  }
+  .ft-sheet {
+    padding-top: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

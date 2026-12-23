@@ -1,0 +1,210 @@
+/* ======================================================== 02 · life moments (Romir's Figma frame, Dec 2026)
+   the headline, the five moments and the line at the left on paper; a film of photographs down the right edge, three
+   frames high, the moment in play in the middle frame beside the list. js/sections/main.js sets --d on each photograph (how many
+   frames it sits from the middle one) and --pg on the bars; the coin at the left of the list is js/coins/section-coins.js. */
+.mc {
+  --ic: clamp(46px, 3.6vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 29%;
+  column-gap: clamp(20px, 2vw, 32px);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-right: var(--gut);
+}
+.mc-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(60px, 11vh, 112px) 0 clamp(26px, 4.6vh, 44px) var(--gut);
+}
+.mc .t-h2 {
+  max-width: none;
+  text-wrap: wrap;
+}
+.mc-sel {
+  position: relative;
+  margin: auto 0;
+  padding: clamp(14px, 3vh, 32px) 0;
+}
+.mc-row {
+  max-width: 25em;
+}
+.mc-q {
+  display: block;
+  width: 100%;
+  padding: 0.26em 0 0.26em calc(var(--ic) + 36px);
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font: 400 var(--t-name)/1.1 var(--f-head);
+  letter-spacing: -0.02em;
+  color: var(--maroon);
+}
+.mc-t {
+  opacity: 0.34;
+  transition: opacity 0.5s var(--sx);
+}
+.mc-row.is-on .mc-t {
+  opacity: 1;
+}
+.mc-q:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+#momentCv {
+  position: absolute;
+  left: -24px;
+  top: 0;
+  width: calc(var(--ic) + 48px);
+  height: 100%;
+  pointer-events: none;
+}
+.mc-subs {
+  display: grid;
+}
+.mc-sub {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.2s linear,
+    transform 0.2s linear,
+    visibility 0s 0.2s;
+}
+.mc-sub.is-on {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.42s var(--ease) 0.14s,
+    transform 0.6s var(--ease) 0.12s,
+    visibility 0s 0.1s;
+}
+.mc .t-lead {
+  max-width: 29em;
+  font-size: clamp(18px, 1.42vw, 22px);
+  line-height: 1.45;
+  color: var(--maroon);
+}
+.mc-foot {
+  margin-right: calc(-1 * clamp(20px, 2vw, 32px));
+  margin-top: clamp(30px, 5.4vh, 56px);
+}
+.mc .tl {
+  --tl-l: rgba(61, 0, 22, 0.5);
+  --tl-f: var(--maroon);
+}
+.mc-film {
+  position: relative;
+  overflow: hidden;
+}
+.mc-film:not(.is-gl) {
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0,
+    rgba(0, 0, 0, 0.3) 14%,
+    #000 35%,
+    #000 72%,
+    rgba(0, 0, 0, 0.3) 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0,
+    rgba(0, 0, 0, 0.3) 14%,
+    #000 35%,
+    #000 72%,
+    rgba(0, 0, 0, 0.3) 90%,
+    transparent 100%
+  );
+} /* only where the strip cannot be drawn (js/effects/film.js) */
+.mc-film.is-gl .mc-ph {
+  visibility: hidden;
+}
+.mc-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mc-ph {
+  --d: 0;
+  --v: 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 36%;
+  height: 35.1%;
+  margin: 0;
+  overflow: hidden;
+  background: #17100b;
+  transform: translate3d(0, calc(var(--d) * 102.564%), 0);
+}
+.mc-ph img {
+  position: absolute;
+  left: 0;
+  top: -6%;
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  transform: translate3d(0, calc(var(--d) * -5%), 0) scale(calc(1.06 + var(--v) * 0.05));
+  filter: blur(calc(var(--v) * 7px));
+} /* the picture moves a little less than its frame */
+.mc-ph:nth-child(2) {
+  --d: 1;
+  --v: 1;
+}
+.mc-ph:nth-child(3) {
+  --d: 2;
+  --v: 1;
+}
+.mc-ph:nth-child(4) {
+  --d: -2;
+  --v: 1;
+}
+.mc-ph:nth-child(5) {
+  --d: -1;
+  --v: 1;
+}
+@media (max-width: 560px), (max-width: 860px) and (min-height: 501px), (max-width: 1100px) and (orientation: portrait) {
+  .mc {
+    --ic: 46px;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: var(--sec) 0 28px;
+  }
+  .mc-copy {
+    display: contents;
+  }
+  .mc-copy > * {
+    margin-left: var(--gut);
+    margin-right: var(--gut);
+  }
+  .mc-film {
+    order: 1;
+    height: 78vw;
+    margin: 8px 0 0;
+  }
+  .mc-ph {
+    top: 13%;
+    height: 74%;
+  }
+  .mc-sel {
+    order: 2;
+    margin-top: 12px;
+    margin-bottom: 8px;
+  }
+  .mc-q {
+    padding-left: calc(var(--ic) + 20px);
+  }
+  .mc-subs {
+    order: 3;
+    min-height: 3.2em;
+  }
+  .mc-foot {
+    order: 4;
+  }
+}

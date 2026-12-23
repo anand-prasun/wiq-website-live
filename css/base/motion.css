@@ -1,0 +1,132 @@
+/* ======================================================== the rising sheet (as in V5): the section before it holds still at
+   the bottom of the window (sticky) while the dark room comes up over it as a sheet: tilted back, narrower, rounded at
+   the top; it flattens and widens as it arrives, and the page beneath settles back and dims. (--up, --fold, --stick: js/sections/main.js) */
+.rise {
+  position: relative;
+}
+.rise > :first-child {
+  position: sticky;
+  top: var(--stick, 0px);
+}
+.rise > :first-child::after {
+  content: '';
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  pointer-events: none;
+  background: #1a0b0f;
+  opacity: calc(var(--fold, 0) * 0.3);
+}
+.rise > .mc {
+  transform: scale(calc(1 - var(--fold, 0) * 0.035));
+  transform-origin: 50% 100%;
+}
+.rise > .fold {
+  position: relative;
+  z-index: 2;
+}
+.fold {
+  transform: perspective(1400px) rotateX(calc((1 - var(--up, 1)) * 10deg)) scale(calc(0.88 + var(--up, 1) * 0.12));
+  transform-origin: 50% 0;
+  border-radius: calc((1 - var(--up, 1)) * 40px) calc((1 - var(--up, 1)) * 40px) 0 0;
+  box-shadow: 0 -30px 60px -40px rgba(10, 4, 8, calc(var(--sh, 0) * 0.5));
+  will-change: transform;
+} /* --sh: the shadow only while the sheet is on its way, never before it shows */
+
+/* ======================================================== arriving: each block rises a little into place, once, as it comes
+   into view (js/sections/main.js adds .rv, then .rv-in); nothing moves again after that */
+.rv {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.9s var(--ease) var(--rd, 0s),
+    transform 1.1s var(--ease) var(--rd, 0s);
+}
+.rv.rv-o {
+  transform: none;
+}
+.rv.rv-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ======================================================== the opening: the mark drawn on the front page's own maroon */
+.intro {
+  display: none;
+}
+.intro-on .intro,
+.intro-go .intro {
+  display: grid;
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  place-items: center;
+  cursor: pointer;
+}
+.intro-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(75% 90% at 50% 50%, #33040f, #1b0208 80%);
+  transition: opacity 0.9s var(--sx) 0.1s;
+}
+.intro-mark {
+  position: relative;
+  display: block;
+  width: min(880px, 92vw);
+  height: auto;
+  overflow: visible;
+  transform-origin: 0 0;
+}
+.intro .gl {
+  fill: none;
+  stroke: rgba(252, 226, 214, 0.34);
+  stroke-width: 0.7;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation:
+    inDraw 0.9s var(--sx) var(--d) forwards,
+    inFade 0.5s ease 1.55s forwards;
+}
+.intro .gc {
+  stroke: rgba(252, 226, 214, 0.2);
+}
+.intro .ls {
+  fill: none;
+  stroke: #fcf8ec;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation:
+    inDraw 1.15s var(--sx) var(--d) forwards,
+    inFade 0.4s ease 1.9s forwards;
+}
+.intro .lf {
+  fill: #fcf8ec;
+  opacity: 0;
+  animation: inFill 0.5s var(--ease) var(--d) forwards;
+}
+@keyframes inDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes inFade {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes inFill {
+  to {
+    opacity: 1;
+  }
+}
+.intro-go .intro {
+  pointer-events: none;
+}
+.intro-go .intro-bg {
+  opacity: 0;
+}
+.intro-go .intro-mark {
+  transition: transform 0.95s cubic-bezier(0.7, 0, 0.18, 1);
+}
